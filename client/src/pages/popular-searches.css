@@ -91,3 +91,9 @@
   color: var(--blue);
   text-decoration: underline;
 }
+
+.ps-links-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 24px;
+}

@@ -42,6 +42,7 @@ export default function Footer() {
           <Link to="/about">About Us</Link>
           <Link to="/reviews">Reviews</Link>
           <Link to="/contact">Contact</Link>
+          <Link to="/popular-searches">Areas We Serve</Link>
         </nav>
 
         <nav className="footer-col" aria-label="Footer product categories">

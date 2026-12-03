@@ -14,6 +14,10 @@ export const SEO_PRODUCTS = [
   {
     slug: 'uv-dtf-sticker',
     name: 'UV DTF Sticker',
+    wide: true,
+    benefit: 'scratch-proof & waterproof',
+    uses: 'glass, metal, plastic & wood',
+    price: '₹0.70/sq. inch',
     categorySlugs: ['uv-dtf-sticker'],
     aliases: [
       { slug: 'uv-dtf-label', name: 'UV DTF Label' },
@@ -26,6 +30,10 @@ export const SEO_PRODUCTS = [
   {
     slug: 'dtf-sticker',
     name: 'DTF Sticker',
+    wide: true,
+    benefit: 'stretchable, 50+ wash tested',
+    uses: 'T-shirts, hoodies & caps',
+    price: '₹0.15/sq. inch',
     categorySlugs: ['dtf-sticker', 't-shirt-sticker'],
     aliases: [
       { slug: 'dtf-transfer', name: 'DTF Transfer' },
@@ -37,16 +45,22 @@ export const SEO_PRODUCTS = [
   {
     slug: 'heat-transfer-sticker',
     name: 'Heat Transfer Sticker',
+    benefit: 'heat press & iron-on',
+    uses: 'cotton, polyester & sportswear',
     categorySlugs: ['heat-transfer-stickers', 'heat-transfer-sticker'],
     aliases: [
       { slug: 'heat-press-sticker', name: 'Heat Press Sticker' },
       { slug: 'iron-on-transfer', name: 'Iron-on Transfer' },
+      { slug: 'htv-sticker', name: 'HTV Sticker' },
+      { slug: 'heat-transfer-vinyl-sticker', name: 'Heat Transfer Vinyl Sticker' },
     ],
     applications: ['fabric', 'cotton', 'polyester', 'sportswear'],
   },
   {
     slug: 'heat-transfer-labels',
     name: 'Heat Transfer Labels',
+    benefit: 'printed straight onto fabric',
+    uses: 'T-shirts, uniforms & brands',
     categorySlugs: ['garment-labels', 'transfer-label', 'clothing-labels'],
     aliases: [
       { slug: 'garment-labels', name: 'Garment Labels' },
@@ -59,6 +73,8 @@ export const SEO_PRODUCTS = [
   {
     slug: 'silicone-heat-transfer-labels',
     name: 'Silicone Heat Transfer Labels',
+    benefit: 'raised 3D silicone finish',
+    uses: 'sportswear & premium fashion',
     categorySlugs: ['silicone-heat-transfer-label'],
     aliases: [
       { slug: '3d-labels', name: '3D Labels' },
@@ -70,6 +86,8 @@ export const SEO_PRODUCTS = [
   {
     slug: 'custom-printed-tshirts',
     name: 'Custom Printed T-Shirts',
+    benefit: 'bulk or small runs',
+    uses: 'events, promotions & uniforms',
     categorySlugs: ['t-shirt-printing-services', 'corporate-t-shirt', 'customized-t-shirt', 'promotional-t-shirt'],
     aliases: [
       { slug: 'corporate-tshirts', name: 'Corporate T-Shirts' },
@@ -94,6 +112,57 @@ export const LOCATIONS = [
   { slug: 'mumbai', name: 'Mumbai' },
   { slug: 'india', name: 'India' },
 ]
+
+// Wider coverage (Dec 2026). Search Console showed "[product] [type] in [city]"
+// earns the clicks (Mumbai most of all) while product+city alone earned none,
+// so these places only get that shape, and only for `wide` products.
+// The canonical slug for each place is the commonly searched name (Bangalore, Gurgaon).
+export const STATES = [
+  ['andhra-pradesh', 'Andhra Pradesh'], ['arunachal-pradesh', 'Arunachal Pradesh'], ['assam', 'Assam'],
+  ['bihar', 'Bihar'], ['chhattisgarh', 'Chhattisgarh'], ['goa', 'Goa'], ['gujarat', 'Gujarat'],
+  ['haryana', 'Haryana'], ['himachal-pradesh', 'Himachal Pradesh'], ['jharkhand', 'Jharkhand'],
+  ['karnataka', 'Karnataka'], ['kerala', 'Kerala'], ['madhya-pradesh', 'Madhya Pradesh'],
+  ['maharashtra', 'Maharashtra'], ['manipur', 'Manipur'], ['meghalaya', 'Meghalaya'], ['mizoram', 'Mizoram'],
+  ['nagaland', 'Nagaland'], ['odisha', 'Odisha'], ['punjab', 'Punjab'], ['rajasthan', 'Rajasthan'],
+  ['sikkim', 'Sikkim'], ['tamil-nadu', 'Tamil Nadu'], ['telangana', 'Telangana'], ['tripura', 'Tripura'],
+  ['uttar-pradesh', 'Uttar Pradesh'], ['uttarakhand', 'Uttarakhand'], ['west-bengal', 'West Bengal'],
+  ['jammu-and-kashmir', 'Jammu and Kashmir'], ['puducherry', 'Puducherry'],
+].map(([slug, name]) => ({ slug, name, kind: 'state' }))
+
+// [state slug, ...city names]. Metros, tier-2 cities and garment/textile hubs.
+const CITIES_BY_STATE = {
+  delhi: ['New Delhi'],
+  'uttar-pradesh': ['Ghaziabad', 'Greater Noida', 'Meerut', 'Lucknow', 'Kanpur', 'Agra', 'Varanasi', 'Prayagraj', 'Bareilly', 'Aligarh', 'Moradabad', 'Gorakhpur'],
+  haryana: ['Faridabad', 'Sonipat', 'Panipat', 'Karnal', 'Ambala', 'Hisar', 'Rohtak'],
+  maharashtra: ['Pune', 'Thane', 'Navi Mumbai', 'Nagpur', 'Nashik', 'Aurangabad', 'Bhiwandi', 'Solapur', 'Kolhapur', 'Ichalkaranji'],
+  gujarat: ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bhavnagar', 'Jamnagar'],
+  rajasthan: ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota', 'Bhilwara', 'Ajmer'],
+  punjab: ['Ludhiana', 'Amritsar', 'Jalandhar', 'Mohali', 'Patiala', 'Bathinda'],
+  chandigarh: ['Chandigarh'],
+  uttarakhand: ['Dehradun', 'Haridwar'],
+  'himachal-pradesh': ['Shimla'],
+  'jammu-and-kashmir': ['Jammu'],
+  'madhya-pradesh': ['Indore', 'Bhopal', 'Jabalpur', 'Gwalior'],
+  chhattisgarh: ['Raipur'],
+  bihar: ['Patna'],
+  jharkhand: ['Ranchi', 'Jamshedpur'],
+  odisha: ['Bhubaneswar', 'Cuttack'],
+  'west-bengal': ['Kolkata', 'Howrah', 'Siliguri', 'Durgapur'],
+  assam: ['Guwahati'],
+  karnataka: ['Bangalore', 'Mysore', 'Mangalore', 'Hubli'],
+  'tamil-nadu': ['Chennai', 'Coimbatore', 'Tirupur', 'Madurai', 'Erode', 'Salem', 'Karur', 'Trichy'],
+  kerala: ['Kochi', 'Thiruvananthapuram', 'Kozhikode'],
+  telangana: ['Hyderabad', 'Warangal'],
+  'andhra-pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur'],
+}
+export const CITIES = Object.entries(CITIES_BY_STATE).flatMap(([state, names]) =>
+  names.map((name) => ({ slug: name.toLowerCase().replace(/\s+/g, '-'), name, kind: 'city', state })),
+)
+
+export const WIDE_LOCATIONS = [...STATES, ...CITIES]
+
+// Longest slug first so "navi-mumbai" / "greater-noida" / "new-delhi" beat "mumbai" / "noida" / "delhi".
+const LOCATION_MATCH_ORDER = [...LOCATIONS, ...WIDE_LOCATIONS].sort((a, b) => b.slug.length - a.slug.length)
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -138,7 +207,7 @@ export function parseKeywordSlug(slug) {
 
   // 2. Match location (always at the end)
   let location = null
-  for (const loc of LOCATIONS) {
+  for (const loc of LOCATION_MATCH_ORDER) {
     if (rest === loc.slug || rest.endsWith('-' + loc.slug)) {
       location = loc
       rest = rest.slice(0, rest.length - loc.slug.length).replace(/-$/, '')
@@ -187,11 +256,24 @@ export function buildTitle(h1) {
 }
 
 /** Build meta description */
+// Each part answers a different searcher question (what is it good for, price,
+// who/where from, how to order) so snippets differ page to page.
 export function buildMetaDescription(h1, parsed) {
-  const loc = parsed.location ? parsed.location.name : 'India'
-  return `Looking for ${h1.toLowerCase()}? DSK Printers is a trusted ${
-    parsed.businessType ? parsed.businessType.name.toLowerCase() : 'manufacturer & supplier'
-  } based in New Delhi serving ${loc}. GST registered, bulk pricing, pan-India delivery. Get a free quote today.`
+  const p = parsed.product
+  if (!p) {
+    return `${h1} from DSK Printers, New Delhi. DTF & UV DTF sticker manufacturer since 2015, pan-India delivery. WhatsApp us for a quote.`
+  }
+  const subject = parsed.application ? `${parsed.productName} for ${parsed.application}` : parsed.productName
+  const what = parsed.application ? p.benefit : `${p.benefit}, for ${p.uses}`
+  const price = p.price ? `, from ${p.price}` : ''
+  const made = { supplier: 'Direct supplier, Delhi factory', wholesaler: 'Wholesale rates, Delhi factory' }[parsed.businessType?.slug] || 'Made in our Delhi factory'
+  const where = parsed.location && parsed.location.slug !== 'india' ? `delivered to ${parsed.location.name}` : 'pan-India delivery'
+  return `${subject}: ${what}${price}. ${made} since 2015, ${where}. WhatsApp for a quote.`
+}
+
+/** "UV DTF Sticker" -> "UV DTF Stickers"; leaves "Labels" / "T-Shirt Printing" alone. */
+export function pluralName(name) {
+  return /(s|ing)$/i.test(name) ? name : `${name}s`
 }
 
 /**
@@ -221,8 +303,8 @@ export function scoreProduct(product, parsed, rawSlug) {
   return score
 }
 
-/** Generate every keyword slug combination for the sitemap. */
-export function generateAllKeywordSlugs() {
+/** Keyword pages for the core LOCATIONS: every combination (these pages already rank). */
+export function generateCoreKeywordSlugs() {
   const slugs = new Set()
 
   for (const p of SEO_PRODUCTS) {
@@ -267,11 +349,67 @@ export function generateAllKeywordSlugs() {
   return [...slugs].sort()
 }
 
+/** "[product] [type] in [state/city]" pages for WIDE_LOCATIONS, wide products only. */
+export function generateLocationKeywordSlugs() {
+  const slugs = []
+  for (const p of SEO_PRODUCTS.filter((x) => x.wide)) {
+    for (const bt of BUSINESS_TYPES) {
+      for (const loc of WIDE_LOCATIONS) slugs.push(`${p.slug}-${bt.slug}-${loc.slug}`)
+    }
+  }
+  return slugs.sort()
+}
+
+/** Generate every keyword slug for the sitemap. */
+export function generateAllKeywordSlugs() {
+  return [...new Set([...generateCoreKeywordSlugs(), ...generateLocationKeywordSlugs()])].sort()
+}
+
+let knownSlugs = null
+/** True only for slugs we publish; anything else under /s/ is a made-up URL and gets noindex. */
+export function isKnownKeywordSlug(slug) {
+  knownSlugs ??= new Set(generateAllKeywordSlugs())
+  return knownSlugs.has(String(slug).toLowerCase())
+}
+
+const findLocation = (slug) => LOCATION_MATCH_ORDER.find((l) => l.slug === slug)
+
+/** "Ludhiana, Punjab" for cities, plain name otherwise. */
+export function placeName(loc) {
+  if (!loc) return 'India'
+  const state = loc.kind === 'city' && findLocation(loc.state)
+  return state && state.slug !== loc.slug ? `${loc.name}, ${state.name}` : loc.name
+}
+
+/** Places worth linking from a location page: a city's state + sibling cities, or a state's cities. */
+export function nearbyLocations(loc) {
+  if (!loc) return []
+  if (loc.kind === 'state') return CITIES.filter((c) => c.state === loc.slug)
+  if (loc.kind === 'city') {
+    const state = findLocation(loc.state)
+    const siblings = CITIES.filter((c) => c.state === loc.state && c.slug !== loc.slug)
+    return [...(state && state.slug !== loc.slug ? [state] : []), ...siblings]
+  }
+  return []
+}
+
 /** Related keywords for internal linking on a landing page. */
-export function relatedKeywords(parsed, limit = 12) {
+export function relatedKeywords(parsed, limit = 16) {
   if (!parsed.product) return []
   const p = parsed.product
   const out = []
+
+  // Location pages link to nearby places and the other wide product in the same place,
+  // so every new city/state page is reachable from its neighbours, not only the sitemap.
+  if (p.wide && parsed.location) {
+    const bt = parsed.businessType || BUSINESS_TYPES[1]
+    for (const loc of nearbyLocations(parsed.location)) {
+      out.push({ slug: `${p.slug}-${bt.slug}-${loc.slug}`, label: `${p.name} ${bt.name} in ${loc.name}` })
+    }
+    for (const other of SEO_PRODUCTS.filter((x) => x.wide && x !== p)) {
+      out.push({ slug: `${other.slug}-${bt.slug}-${parsed.location.slug}`, label: `${other.name} ${bt.name} in ${parsed.location.name}` })
+    }
+  }
 
   for (const app of p.applications) {
     out.push({ slug: `${p.slug}-for-${app}`, label: `${p.name} for ${titleCase(app)}` })

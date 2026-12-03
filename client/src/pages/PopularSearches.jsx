@@ -1,6 +1,23 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import { SEO_PRODUCTS, LOCATIONS, titleCase } from '../seo/keywords'
+import { SEO_PRODUCTS, LOCATIONS, STATES, CITIES, titleCase } from '../seo/keywords'
+
+// Hub links into the state/city pages (supplier variant; each page links on to its neighbours).
+function PlaceLinks({ title, places }) {
+  return (
+    <div className="ps-links-group">
+      <h3 className="ps-group-title">{title}</h3>
+      <ul className="ps-links-list ps-links-columns">
+        {places.map((loc) => (
+          <li key={loc.slug}>
+            <Link to={`/s/uv-dtf-sticker-supplier-${loc.slug}`}>UV DTF Sticker in {loc.name}</Link>
+            <Link to={`/s/dtf-sticker-supplier-${loc.slug}`}>DTF Sticker in {loc.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 import './popular-searches.css'
 
 export default function PopularSearches() {
@@ -52,6 +69,12 @@ export default function PopularSearches() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="ps-card" style={{ marginTop: '32px' }}>
+            <h2 className="ps-card-title">UV DTF &amp; DTF Stickers Across India</h2>
+            <PlaceLinks title="By State" places={STATES} />
+            <PlaceLinks title="By City" places={CITIES} />
           </div>
         </div>
       </div>

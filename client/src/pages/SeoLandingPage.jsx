@@ -15,6 +15,9 @@ import {
   buildMetaDescription,
   scoreProduct,
   relatedKeywords,
+  pluralName,
+  placeName,
+  isKnownKeywordSlug,
 } from '../seo/keywords.js'
 import './pages.css'
 
@@ -46,21 +49,24 @@ export default function SeoLandingPage() {
     ? matchedProducts
     : (products || []).filter((p) => p.featured).slice(0, 6)
 
-  const locationName = parsed.location ? parsed.location.name : 'India'
+  const locationName = placeName(parsed.location)
+  const slug = (keyword || '').toLowerCase()
 
   return (
     <div className="page" ref={ref}>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={metaDescription} />
-        <link rel="canonical" href={`${SITE_URL}/s/${keyword}`} />
+        <link rel="canonical" href={`${SITE_URL}/s/${slug}`} />
+        {/* Any /s/ URL renders, so keep made-up ones out of the index */}
+        {!isKnownKeywordSlug(slug) && <meta name="robots" content="noindex, follow" />}
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             name: COMPANY.name,
             description: metaDescription,
-            url: `${SITE_URL}/s/${keyword}`,
+            url: `${SITE_URL}/s/${slug}`,
             telephone: COMPANY.phone,
             email: COMPANY.email,
             address: {
@@ -134,7 +140,7 @@ export default function SeoLandingPage() {
             <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>About Our Services in {locationName}</h3>
             <p style={{ lineHeight: 1.6, color: 'var(--text)', marginBottom: '1.5rem' }}>
               DSK Printers is a GST-registered {parsed.businessType ? parsed.businessType.name.toLowerCase() : 'manufacturer and supplier'} of{' '}
-              {parsed.productName ? parsed.productName.toLowerCase() + 's' : 'printing products'} based in New Delhi, serving {locationName} with bulk
+              {parsed.productName ? pluralName(parsed.productName) : 'printing products'} based in New Delhi, serving {locationName} with bulk
               pricing and pan-India delivery since {COMPANY.established}.
               {parsed.application ? ` Our products are specially suited for ${parsed.application.toLowerCase()} applications with durable, wash-resistant and vibrant results.` : ''}{' '}
               With a team of {COMPANY.employees} specialists, an annual turnover of {COMPANY.turnover} and a {COMPANY.responseRate} response rate, we handle
