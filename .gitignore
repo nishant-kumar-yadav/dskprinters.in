@@ -33,6 +33,8 @@ Printers PVT. LTD - 1.png
 # One-off utility scripts (not needed in production)
 scripts/
 server/scripts/
+# ...except the client build scripts, which `pnpm build` runs on Vercel
+!client/scripts/
 
 # Generated data / JSON dumps (already imported to DB)
 server/data/
