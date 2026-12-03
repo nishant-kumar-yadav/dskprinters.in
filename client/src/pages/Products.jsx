@@ -2,15 +2,19 @@ import { useQuery } from '@tanstack/react-query'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { fetchCategories } from '../api.js'
+import { fetchCategories, fetchProducts } from '../api.js'
 import { useReveal } from '../hooks/useReveal.js'
 import { useQuoteModal } from '../components/QuoteModal.jsx'
+import ProductCard from '../components/ProductCard.jsx'
 import './pages.css'
 
 export default function Products() {
   const ref = useReveal()
   const { openQuote } = useQuoteModal()
   const { data: categories, isLoading } = useQuery({ queryKey: ['categories'], queryFn: fetchCategories })
+  const { data: products } = useQuery({ queryKey: ['products'], queryFn: fetchProducts })
+  // Newest first, so freshly added products are visible without opening each category.
+  const allProducts = [...(products || [])].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
 
   return (
     <div className="page" ref={ref}>
@@ -59,6 +63,19 @@ export default function Products() {
           )}
         </div>
       </section>
+
+      {allProducts.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 style={{ fontSize: '1.8rem', fontWeight: '800', marginBottom: '24px' }}>
+              All Products <span className="cat-dir-count">({allProducts.length})</span>
+            </h2>
+            <div className="grid grid-3">
+              {allProducts.map((p) => <ProductCard key={p.slug} product={p} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="seo-directory-banner bg-light section">
         <div className="container" style={{ textAlign: 'center', padding: '40px 0' }}>
