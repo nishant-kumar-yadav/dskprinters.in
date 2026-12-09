@@ -4,7 +4,7 @@ import {
   ChevronRight, ChevronLeft, Loader2, CheckCircle2, Send,
   Clock, ShieldCheck, MessageCircle
 } from 'lucide-react'
-import { submitLead, COMPANY } from '../api.js'
+import { submitLead, COMPANY, waLink } from '../api.js'
 import './quote-modal.css'
 
 const QuoteModalContext = createContext(null)
@@ -117,9 +117,9 @@ function QuoteModal({ initial, onClose }) {
     }
   }
 
-  const whatsappLink = `https://wa.me/${COMPANY.phoneRaw}?text=${encodeURIComponent(
+  const whatsappLink = waLink(
     `Hi, I just submitted a quote request for "${form.product || 'your products'}". My name is ${form.name}. Looking forward to hearing from you!`
-  )}`
+  )
 
   return (
     <div className="qm-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label="Get a quote">

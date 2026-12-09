@@ -181,13 +181,18 @@ export const updateBlogPost = (id, data) =>
 export const deleteBlogPost = (id) =>
   request(`/admin/blog/${id}`, { method: 'DELETE', auth: true })
 
+// Every WhatsApp link on the site goes through this, so website chats say so
+// (tells them apart from Meta/ads leads).
+export const waLink = (msg = 'Hi DSK Printers, I want a quote.') =>
+  `https://wa.me/917827619149?text=${encodeURIComponent(`${msg}\nI found you on your website.`)}`
+
 // Company constants
 export const COMPANY = {
   name: 'DSK Printers',
   tagline: "India's Trusted DTF & UV DTF Sticker Manufacturer",
   phone: '+917827619149',
   phoneRaw: '917827619149',
-  whatsapp: 'https://wa.me/917827619149',
+  whatsapp: waLink(),
   email: 'dskprintingpress@gmail.com',
   gst: '07DOZPK8646J1ZV',
   location: 'DSK Printers, 2nd floor, B 56, Block B, Naraina Industrial Area Phase 2, Naraina, New Delhi, Delhi, 110028',

@@ -5,7 +5,7 @@ import './widgets.css'
 export default function WhatsAppButton() {
   return (
     <a
-      href={`${COMPANY.whatsapp}?text=${encodeURIComponent('Hi DSK Printers, I want a quote.')}`}
+      href={COMPANY.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       className="wa-fab"

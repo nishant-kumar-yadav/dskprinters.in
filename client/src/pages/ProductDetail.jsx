@@ -9,7 +9,7 @@ import {
   Smartphone, Briefcase, Gift, Layers, Settings, LayoutGrid, TreePine,
   HardHat, Building2, Scissors, Laptop, Car, Monitor, Lightbulb
 } from 'lucide-react'
-import { fetchProduct, fetchProducts, COMPANY } from '../api.js'
+import { fetchProduct, fetchProducts, COMPANY, waLink } from '../api.js'
 import { useQuoteModal } from '../components/QuoteModal.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import CTABand from '../components/CTABand.jsx'
@@ -386,7 +386,7 @@ export default function ProductDetail() {
                   Get Best Quote
                 </button>
                 <a
-                  href={`${COMPANY.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}. Please share the best price.`)}`}
+                  href={waLink(`Hi, I'm interested in ${product.name}. Please share the best price.\n${window.location.href}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn pd-cta-whatsapp"
@@ -641,7 +641,7 @@ export default function ProductDetail() {
             </div>
             <div className="pd-sticky-actions">
               <a
-                href={`${COMPANY.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}. Please share the best price.`)}`}
+                href={waLink(`Hi, I'm interested in ${product.name}. Please share the best price.\n${window.location.href}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn pd-sticky-wa"
