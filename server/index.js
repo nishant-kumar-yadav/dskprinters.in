@@ -10,6 +10,7 @@ import leadRoutes from './routes/leads.js'
 import adminRoutes from './routes/admin.js'
 import galleryRoutes from './routes/gallery.js'
 import blogRoutes from './routes/blog.js'
+import reviewRoutes from './routes/reviews.js'
 import { seedDatabase } from './seedData.js'
 
 const app = express()
@@ -43,6 +44,7 @@ app.get('/', (req, res) => res.json({ status: 'DSK Printers API running', versio
 app.use('/api/products', productRoutes)
 app.use('/api/gallery', galleryRoutes)
 app.use('/api/blog', blogRoutes)
+app.use('/api/reviews', reviewRoutes)
 app.use('/api/leads', leadLimiter, leadRoutes)
 app.use('/api/admin/login', loginLimiter)
 app.use('/api/admin', adminRoutes)

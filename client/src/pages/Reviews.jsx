@@ -1,180 +1,118 @@
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { Star } from 'lucide-react'
+import { Star, ExternalLink, PenLine } from 'lucide-react'
 import CTABand from '../components/CTABand.jsx'
 import { useReveal } from '../hooks/useReveal.js'
+import { COMPANY, fetchGoogleReviews } from '../api.js'
 import './pages.css'
 
-const reviews = [
-  {
-    name: 'Rohit Malhotra',
-    company: 'StreetVibe Clothing, Mumbai',
-    rating: 5,
-    date: 'June 2026',
-    text: 'We order DTF gang sheets every month for our streetwear drops. Colors are always spot-on and the prints survive 50+ washes easily. Best vendor we have worked with.'
-  },
-  {
-    name: 'Priya Sharma',
-    company: 'Kidsy Wear, Jaipur',
-    rating: 5,
-    date: 'May 2026',
-    text: 'The cartoon character heat press stickers are a hit with our kidswear line. Non-toxic inks were important for us and DSK delivered exactly what they promised.'
-  },
-  {
-    name: 'Amandeep Singh',
-    company: 'Punjab Sports Kits, Ludhiana',
-    rating: 5,
-    date: 'April 2026',
-    text: 'Name and number DTF transfers for 800 jerseys delivered in 6 days. Perfect opacity on dark fabrics. Highly recommended for bulk sports orders.'
-  },
-  {
-    name: 'Neha Gupta',
-    company: 'Corporate Gifting Co., Gurugram',
-    rating: 4,
-    date: 'March 2026',
-    text: 'Ordered 500 corporate polos with logo printing. Quality was excellent and pricing was better than three other vendors we compared. Will order again.'
-  },
-  {
-    name: 'Vikram Reddy',
-    company: 'Hyderabad Print House',
-    rating: 5,
-    date: 'February 2026',
-    text: 'As a print shop we resell their UV DTF stickers. The 3D glossy finish sells itself — our customers keep coming back. Dispatch is always on time.'
-  },
-  {
-    name: 'Sana Khan',
-    company: 'Label Studio, Delhi',
-    rating: 5,
-    date: 'January 2026',
-    text: 'Silicone heat transfer labels with deep 3D relief — exactly the premium feel our activewear client wanted. Great communication throughout the order.'
-  }
-]
+const Stars = ({ value, size }) =>
+  Array.from({ length: 5 }).map((_, i) => (
+    <Star
+      key={i}
+      size={size}
+      fill={i < Math.round(value) ? '#eab308' : 'none'}
+      color={i < Math.round(value) ? '#eab308' : '#e2e8f0'}
+    />
+  ))
 
-const trustTags = [
-  { label: "🔥 Bulk Orders", count: 18 },
-  { label: "🎨 Color Accuracy", count: 14 },
-  { label: "🧵 Wash Durable", count: 22 },
-  { label: "📦 On-Time Delivery", count: 19 },
-  { label: "💬 Great Support", count: 15 }
-]
+const GoogleG = () => <span className="google-g" aria-hidden="true">G</span>
 
 export default function Reviews() {
   const ref = useReveal()
-  const totalReviews = 524
-  const averageRating = 4.8
+  const [data, setData] = useState(undefined) // undefined = loading, null = unavailable
 
-  // Distribution chart data
-  const ratingDistribution = [
-    { stars: 5, percentage: 82 },
-    { stars: 4, percentage: 12 },
-    { stars: 3, percentage: 4 },
-    { stars: 2, percentage: 1 },
-    { stars: 1, percentage: 1 }
-  ]
+  useEffect(() => {
+    fetchGoogleReviews().then(setData)
+  }, [])
+
+  const mapsUrl = data?.mapsUrl || COMPANY.googleReviewsUrl
 
   return (
     <div className="page" ref={ref}>
       <Helmet>
         <title>Customer Reviews | DSK Printers</title>
-        <meta name="description" content="Read reviews from 500+ happy clients of DSK Printers. Trusted DTF and UV DTF sticker manufacturer in New Delhi." />
+        <meta
+          name="description"
+          content={`${data ? `Rated ${data.rating} from ${data.count}+ Google reviews. ` : ''}Read real Google reviews of DSK Printers, DTF and UV DTF sticker manufacturer in Naraina, New Delhi.`}
+        />
       </Helmet>
 
-      {/* Aggregate Rating Hero Section */}
       <section className="reviews-hero">
         <div className="container reviews-hero-inner">
           <div className="reviews-summary-card card">
-            <span className="section-eyebrow text-center">TRUST & REPUTATION</span>
-            <div className="aggregate-score">
-              <h2>{averageRating}</h2>
-              <div className="aggregate-stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={24} fill="#eab308" color="#eab308" />
-                ))}
+            <span className="section-eyebrow text-center">VERIFIED ON GOOGLE</span>
+            {data ? (
+              <div className="aggregate-score">
+                <h2>{data.rating.toFixed(1)}</h2>
+                <div className="aggregate-stars"><Stars value={data.rating} size={24} /></div>
+                <p><GoogleG /> Based on {data.count.toLocaleString('en-IN')} Google reviews</p>
               </div>
-              <p>Based on {totalReviews}+ verified ratings</p>
+            ) : (
+              <div className="aggregate-score">
+                <p><GoogleG /> {data === undefined ? 'Loading Google rating…' : 'See what our customers say on Google'}</p>
+              </div>
+            )}
+            <div className="trust-platforms">
+              <a className="btn btn-primary btn-sm" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                Read all reviews on Google <ExternalLink size={14} />
+              </a>
+              {data?.writeReviewUrl && (
+                <a className="btn btn-outline btn-sm" href={data.writeReviewUrl} target="_blank" rel="noopener noreferrer">
+                  <PenLine size={14} /> Write a review
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {data?.reviews?.length > 0 && (
+        <section className="section" style={{ paddingTop: 20 }}>
+          <div className="container">
+            <div className="section-head text-center">
+              <span className="section-eyebrow">RECENT GOOGLE REVIEWS</span>
+              <h2 className="section-title">What Our Customers Say</h2>
             </div>
 
-            <div className="rating-bars">
-              {ratingDistribution.map((dist) => (
-                <div key={dist.stars} className="rating-bar-row">
-                  <span className="bar-label">{dist.stars}★</span>
-                  <div className="bar-bg">
-                    <div className="bar-fill" style={{ width: `${dist.percentage}%` }} />
+            <div className="reviews-masonry reveal">
+              {data.reviews.map((r, index) => (
+                <div key={r.url || index} className="review-custom-card card">
+                  <div className="review-card-header">
+                    {r.photo ? (
+                      <img className="avatar" src={r.photo} alt="" referrerPolicy="no-referrer" loading="lazy" />
+                    ) : (
+                      <div className={`avatar ${index % 2 ? 'avatar-red' : 'avatar-blue'}`}>
+                        {r.author?.[0] || '?'}
+                      </div>
+                    )}
+                    <div className="author-meta">
+                      <a href={r.authorUrl} target="_blank" rel="noopener noreferrer"><strong>{r.author}</strong></a>
+                      <span>{r.when}</span>
+                    </div>
+                    <span className="review-date"><GoogleG /></span>
                   </div>
-                  <span className="bar-value">{dist.percentage}%</span>
+                  <div className="review-card-rating"><Stars value={r.rating} size={15} /></div>
+                  {r.text && <blockquote>&ldquo;{r.text}&rdquo;</blockquote>}
+                  <a className="review-source" href={r.url || mapsUrl} target="_blank" rel="noopener noreferrer">
+                    Posted on Google <ExternalLink size={12} />
+                  </a>
                 </div>
               ))}
             </div>
 
-            <div className="trust-platforms">
-              <span className="badge badge-trust">Google Business ★★★★★</span>
-              <span className="badge badge-trust">IndiaMART Verified ★★★★★</span>
+            <div className="text-center" style={{ marginTop: 32 }}>
+              <a className="btn btn-outline" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                See all {data.count.toLocaleString('en-IN')} reviews on Google <ExternalLink size={14} />
+              </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Trust Tags horizontally scrollable row */}
-      <section className="tags-section">
-        <div className="container">
-          <h3 className="tags-title">Popular mentions in reviews</h3>
-          <div className="trust-tags-scroll">
-            {trustTags.map((tag, idx) => (
-              <span key={idx} className="trust-tag-pill">
-                {tag.label} <span>({tag.count})</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section" style={{ paddingTop: 20 }}>
-        <div className="container">
-          <div className="section-head text-center">
-            <span className="section-eyebrow">TESTIMONIALS</span>
-            <h2 className="section-title">What Our Partners Say</h2>
-          </div>
-
-          <div className="reviews-masonry reveal">
-            {reviews.map((r, index) => {
-              const initials = r.name.split(' ').map(n => n[0]).join('')
-              const isEven = index % 2 === 0
-              return (
-                <div key={r.name} className="review-custom-card card">
-                  <div className="review-card-header">
-                    <div className={`avatar ${isEven ? 'avatar-blue' : 'avatar-red'}`}>
-                      {initials}
-                    </div>
-                    <div className="author-meta">
-                      <strong>{r.name}</strong>
-                      <span>{r.company}</span>
-                    </div>
-                    <span className="review-date">{r.date}</span>
-                  </div>
-
-                  <div className="review-card-rating">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={15}
-                        fill={i < r.rating ? '#eab308' : 'none'}
-                        color={i < r.rating ? '#eab308' : '#e2e8f0'}
-                      />
-                    ))}
-                  </div>
-
-                  <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Reusable CTA Component */}
-      <CTABand 
-        headline="Ready to experience premium print quality?" 
-        subtext="Join 500+ garment manufacturers and retailers who trust DSK Printers." 
+      <CTABand
+        headline="Ready to experience premium print quality?"
+        subtext="Join 500+ garment manufacturers and retailers who trust DSK Printers."
         variant="blue"
       />
     </div>

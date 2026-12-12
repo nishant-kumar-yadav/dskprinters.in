@@ -29,6 +29,13 @@ async function request(path, options = {}) {
 export const fetchProducts = () => request('/products')
 export const fetchProduct = (slug) => request(`/products/${slug}`)
 export const fetchCategories = () => request('/products/meta/categories')
+
+// Live Google rating + up to 5 reviews. One request per page load; null if unavailable.
+let googleReviews
+export const fetchGoogleReviews = () =>
+  (googleReviews ||= fetch(`${API_BASE}/reviews`)
+    .then((r) => (r.status === 200 ? r.json() : null))
+    .catch(() => null))
 export const submitLead = (data) =>
   request('/leads', { method: 'POST', body: JSON.stringify(data) })
 
@@ -197,6 +204,7 @@ export const COMPANY = {
   gst: '07DOZPK8646J1ZV',
   location: 'DSK Printers, 2nd floor, B 56, Block B, Naraina Industrial Area Phase 2, Naraina, New Delhi, Delhi, 110028',
   established: 2015,
+  googleReviewsUrl: 'https://www.google.com/maps/place/DSK+Printers/@28.6463439,77.1463835,17z/data=!4m8!3m7!1s0x390d03a35181f92d:0x91803867f4772e65!8m2!3d28.6463439!4d77.1463835!9m1!1b1',
   turnover: '₹1.5 - 5 Crore',
   employees: '20-50',
   responseRate: '85%',

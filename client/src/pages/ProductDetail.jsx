@@ -9,7 +9,7 @@ import {
   Smartphone, Briefcase, Gift, Layers, Settings, LayoutGrid, TreePine,
   HardHat, Building2, Scissors, Laptop, Car, Monitor, Lightbulb
 } from 'lucide-react'
-import { fetchProduct, fetchProducts, COMPANY, waLink } from '../api.js'
+import { fetchProduct, fetchProducts, fetchGoogleReviews, COMPANY, waLink } from '../api.js'
 import { useQuoteModal } from '../components/QuoteModal.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import CTABand from '../components/CTABand.jsx'
@@ -50,25 +50,28 @@ function getAppIcon(app) {
   return <IconComponent size={32} strokeWidth={1.5} color="var(--blue)" className="pd-app-lucide" />
 }
 
-/* ── Star rating component ── */
-function StarRating({ rating = 4.8, count = '500+' }) {
+/* ── Live Google rating of the business (not per-product) ── */
+function StarRating() {
+  const [g, setG] = useState(null)
+  useEffect(() => { fetchGoogleReviews().then(setG) }, [])
+  if (!g) return null
   return (
-    <div className="pd-rating">
+    <Link to="/reviews" className="pd-rating">
       <div className="pd-stars">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={i}
             size={16}
-            fill={i < Math.floor(rating) ? '#f59e0b' : (i < rating ? '#f59e0b' : 'none')}
-            stroke={i < rating ? '#f59e0b' : '#d1d5db'}
+            fill={i < Math.round(g.rating) ? '#f59e0b' : 'none'}
+            stroke={i < Math.round(g.rating) ? '#f59e0b' : '#d1d5db'}
             strokeWidth={1.5}
           />
         ))}
       </div>
-      <span className="pd-rating-number">{rating}</span>
+      <span className="pd-rating-number">{g.rating.toFixed(1)}</span>
       <span className="pd-rating-separator">·</span>
-      <span className="pd-rating-count">Trusted by {count} buyers</span>
-    </div>
+      <span className="pd-rating-count">{g.count.toLocaleString('en-IN')} Google reviews</span>
+    </Link>
   )
 }
 
@@ -198,8 +201,7 @@ export default function ProductDetail() {
         "priceCurrency": "INR",
         "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         "seller": { "@type": "Organization", "name": "DSK Printers" }
-      },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "500" }
+      }
     })
 
     return () => {
