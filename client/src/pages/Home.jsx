@@ -18,6 +18,7 @@ import { useQuoteModal } from '../components/QuoteModal.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import FactoryStories from '../components/FactoryStories.jsx'
 import VideoReels from '../components/VideoReels.jsx'
+import GoogleReviewCards, { Stars, GoogleG } from '../components/GoogleReviewCards.jsx'
 import { useReveal } from '../hooks/useReveal.js'
 import './pages.css'
 
@@ -358,6 +359,23 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {google && (
+            <div className="home-google">
+              <div className="home-google-head">
+                <div className="home-google-score">
+                  <GoogleG />
+                  <strong>{google.rating.toFixed(1)}</strong>
+                  <span className="hero-google-stars"><Stars value={google.rating} size={18} /></span>
+                  <span>Based on {google.count.toLocaleString('en-IN')} Google reviews</span>
+                </div>
+                <a className="btn btn-outline btn-sm" href={google.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  Read all reviews on Google
+                </a>
+              </div>
+              {google.reviews.length > 0 && <GoogleReviewCards data={google} />}
+            </div>
+          )}
         </div>
       </section>
 

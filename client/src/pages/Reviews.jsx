@@ -1,22 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { Star, ExternalLink, PenLine } from 'lucide-react'
+import { ExternalLink, PenLine } from 'lucide-react'
+import GoogleReviewCards, { Stars, GoogleG } from '../components/GoogleReviewCards.jsx'
 import CTABand from '../components/CTABand.jsx'
 import { useReveal } from '../hooks/useReveal.js'
 import { COMPANY, fetchGoogleReviews } from '../api.js'
 import './pages.css'
 
-const Stars = ({ value, size }) =>
-  Array.from({ length: 5 }).map((_, i) => (
-    <Star
-      key={i}
-      size={size}
-      fill={i < Math.round(value) ? '#eab308' : 'none'}
-      color={i < Math.round(value) ? '#eab308' : '#e2e8f0'}
-    />
-  ))
-
-const GoogleG = () => <span className="google-g" aria-hidden="true">G</span>
 
 export default function Reviews() {
   const ref = useReveal()
@@ -75,31 +65,7 @@ export default function Reviews() {
               <h2 className="section-title">What Our Customers Say</h2>
             </div>
 
-            <div className="reviews-masonry reveal">
-              {data.reviews.map((r, index) => (
-                <div key={r.url || index} className="review-custom-card card">
-                  <div className="review-card-header">
-                    {r.photo ? (
-                      <img className="avatar" src={r.photo} alt="" referrerPolicy="no-referrer" loading="lazy" />
-                    ) : (
-                      <div className={`avatar ${index % 2 ? 'avatar-red' : 'avatar-blue'}`}>
-                        {r.author?.[0] || '?'}
-                      </div>
-                    )}
-                    <div className="author-meta">
-                      <a href={r.authorUrl} target="_blank" rel="noopener noreferrer"><strong>{r.author}</strong></a>
-                      <span>{r.when}</span>
-                    </div>
-                    <span className="review-date"><GoogleG /></span>
-                  </div>
-                  <div className="review-card-rating"><Stars value={r.rating} size={15} /></div>
-                  {r.text && <blockquote>&ldquo;{r.text}&rdquo;</blockquote>}
-                  <a className="review-source" href={r.url || mapsUrl} target="_blank" rel="noopener noreferrer">
-                    Posted on Google <ExternalLink size={12} />
-                  </a>
-                </div>
-              ))}
-            </div>
+            <GoogleReviewCards data={data} className="reveal" />
 
             <div className="text-center" style={{ marginTop: 32 }}>
               <a className="btn btn-outline" href={mapsUrl} target="_blank" rel="noopener noreferrer">

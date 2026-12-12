@@ -107,6 +107,36 @@
   color: var(--muted);
 }
 
+.home-google {
+  margin-top: 40px;
+}
+
+.home-google-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-google-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.home-google-score strong {
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.home-google .reviews-masonry {
+  margin-top: 20px;
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
