@@ -137,6 +137,38 @@
   margin-top: 20px;
 }
 
+/* Phones: one swipeable row instead of a tall stack; next card peeks to hint at swiping */
+@media (max-width: 767px) {
+  .home-google .reviews-masonry {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 16px -20px 0;
+    padding: 0 20px 8px;
+    scroll-padding: 0 20px;
+    scrollbar-width: none;
+  }
+
+  .home-google .reviews-masonry::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-google .review-custom-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .home-google .review-custom-card blockquote {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
