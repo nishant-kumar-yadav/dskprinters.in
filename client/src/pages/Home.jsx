@@ -13,7 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
-import { fetchProducts, fetchCategories, fetchGallery, COMPANY } from '../api.js'
+import { fetchProducts, fetchCategories, fetchGallery, fetchGoogleReviews, COMPANY } from '../api.js'
 import { useQuoteModal } from '../components/QuoteModal.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import FactoryStories from '../components/FactoryStories.jsx'
@@ -88,6 +88,8 @@ const heroSlides = [
 
 export default function Home() {
   const ref = useReveal()
+  const [google, setGoogle] = useState(null)
+  useEffect(() => { fetchGoogleReviews().then(setGoogle) }, [])
   const { openQuote } = useQuoteModal()
   const [activeSlide, setActiveSlide] = useState(0)
 
@@ -229,6 +231,18 @@ export default function Home() {
                 View Details
               </Link>
             </div>
+            {google && (
+              <Link to="/reviews" className="hero-google">
+                <span className="google-g" aria-hidden="true">G</span>
+                <strong>{google.rating.toFixed(1)}</strong>
+                <span className="hero-google-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={14} fill={i < Math.round(google.rating) ? '#eab308' : 'none'} color="#eab308" />
+                  ))}
+                </span>
+                <span>{google.count.toLocaleString('en-IN')} Google reviews</span>
+              </Link>
+            )}
             <div className="hero-stats">
               {stats.map((s) => (
                 <div key={s.label} className="hero-stat">

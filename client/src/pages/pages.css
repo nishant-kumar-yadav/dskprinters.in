@@ -80,6 +80,33 @@
   gap: 12px;
 }
 
+.hero-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.hero-google .google-g {
+  margin-right: 0;
+}
+
+.hero-google-stars {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.hero-google > span:last-child {
+  color: var(--muted);
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
